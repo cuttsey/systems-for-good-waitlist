@@ -23,3 +23,7 @@ DNS at your registrar:
 | CNAME | www | cuttsey.github.io |
 
 Then in GitHub: Settings → Pages → source `main`, root; custom domain `morphise.com`; tick "Enforce HTTPS" once the certificate is issued.
+
+## Teams page
+
+`teams/` is the page for design and product leaders, served at https://morphise.com/teams/. It is built elsewhere (`systems-science/site` in the `agentic` repository, then `deploy.mjs`), so do not edit it here. Sign-ups go to a separate table, `professional_waitlist`. Both pages ask search engines not to list them; remove that at launch.

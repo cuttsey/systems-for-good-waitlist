@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Inside the homeostat</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://morphise.com/teams/homeostat.html">
+<meta property="og:title" content="Inside the homeostat">
+<meta property="og:description" content="Take apart the 1948 machine behind the lessons.">
+<meta property="og:image" content="https://morphise.com/teams/og.png">
+<meta property="og:url" content="https://morphise.com/teams/homeostat.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:var(--body);
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+
+
+
+
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+
+
+:root{color-scheme:light;--body:"Hanken Grotesk",sans-serif;--head:Archivo,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{font-synthesis:none}
+body{margin:0;background:var(--g);color:var(--t);font:17px/1.5 var(--body);overflow-x:clip}
+body,body[data-skin="orange"]{--g:#f37420;--t:#0b2233;--sel:#ffe0c4;--sel2:#f9c79c;--you:#afd472;--lim:#0b2233;--water:#2b6a86;--up:#fff;--dn:#0b2233;--card:#f9a263}
+body[data-skin="green"]{--g:#112f2c;--t:#fbe6a0;--sel:#3f7d74;--sel2:#2f655e;--you:#e2b540;--lim:#da525d;--water:#3b8a86;--up:#5fae9f;--dn:#041412;--card:#1b423e}
+body[data-skin="purple"]{--g:#7416f2;--t:#ffe0c4;--sel:#ffe0c4;--sel2:#eeb99a;--you:#ff9d3c;--lim:#ff9d3c;--water:#3d0b86;--up:#fff;--dn:#230842;--card:#5a0fc2}
+body[data-skin="blue"]{--g:#bce4e5;--t:#253122;--sel:#fdf6ef;--sel2:#e6d9d0;--you:#905000;--lim:#905000;--water:#5d9ea6;--up:#fff;--dn:#253122;--card:#d6eff0}
+.iso{
+ --anatomy-paper:var(--g);--anatomy-face:var(--sel);
+ --anatomy-top:color-mix(in oklab,var(--g) 84%,var(--up));
+ --anatomy-shade-3:color-mix(in oklab,var(--g) 94%,var(--up));--anatomy-shade-2:color-mix(in oklab,var(--g) 95%,var(--dn));
+ --anatomy-shade-1:color-mix(in oklab,var(--g) 88%,var(--dn));--anatomy-shade-0:color-mix(in oklab,var(--g) 80%,var(--dn));
+ --anatomy-lit-top:var(--sel);--anatomy-lit-shade:var(--sel2);
+ --anatomy-hi:var(--t);--anatomy-mid:color-mix(in oklab,var(--t) 72%,var(--g));--anatomy-lo:color-mix(in oklab,var(--t) 46%,var(--g));--anatomy-faint:color-mix(in oklab,var(--t) 27%,var(--g));
+ --anatomy-lit:var(--t);--anatomy-halo:var(--dn);--anatomy-halo-opacity:.3;--anatomy-dot:var(--t);--anatomy-weight:.8px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+
+.top{display:flex;gap:20px;justify-content:space-between;align-items:center;padding:20px 4vw 0;font-weight:600}
+.brand{display:flex;gap:12px;align-items:center;font-size:20px}.brand svg{width:34px;height:34px;fill:currentColor}
+.skins{display:flex;gap:2px;align-items:center;font-size:15px}
+.skins button{width:44px;height:44px;border:0;background:none;padding:10px}
+.skins a{padding:11px 0}
+.skins i{display:block;height:24px;border:2px solid var(--t)}
+.skins [aria-pressed=true]{box-shadow:inset 0 -3px var(--t)}
+
+.work{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(330px,1fr);gap:0 3vw;padding:0 4vw 48px 0}
+.rig{position:sticky;top:0;height:min(calc(100svh - 64px),860px);display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.held{cursor:grabbing}
+.stage svg{width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:0 0 22px 4vw}
+.bar button{min-height:44px;padding:9px 16px;border:2px solid var(--t);background:none;font-weight:600;font-size:16px}
+.bar .main{background:var(--t);color:var(--g)}
+.say{order:-1;flex:1 1 100%;font-weight:600;font-size:16px;line-height:1.35;min-height:1.35em}
+h1{font:800 clamp(38px,4.5vw,72px)/.95 var(--head);letter-spacing:-.03em;padding-top:28px;text-wrap:balance}
+.lede{margin:16px 0 22px;max-width:46ch}
+.steps{list-style:none;border-top:2px solid var(--t)}
+.steps li{border-bottom:2px solid var(--t)}
+.steps button{display:flex;justify-content:space-between;gap:16px;align-items:baseline;width:100%;min-height:52px;padding:10px 0;border:0;background:none;text-align:left;font:700 21px/1.2 var(--head);letter-spacing:-.01em}
+.steps span{flex:none}
+.steps small{font:500 15px/1.3 var(--body);letter-spacing:0;text-align:right}
+.steps .on button{font-size:27px;font-weight:800}
+.txt{display:none;padding:0 0 20px;max-width:56ch}.on .txt{display:grid;gap:12px}
+.txt .ask{background:var(--card);padding:14px 16px;font-weight:600}
+.txt .src{font-size:15px}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 6vw;padding:56px 4vw 64px;background:var(--t);color:var(--g)}
+.end h2{font:800 clamp(30px,3.4vw,54px)/1 var(--head);letter-spacing:-.025em;text-wrap:balance}
+.end p{max-width:62ch}.end p+p{margin-top:14px}
+.end h3{font:700 19px/1.3 var(--head);margin:28px 0 8px}
+.end li{list-style:none;font-size:15px;margin-bottom:8px;max-width:78ch;overflow-wrap:anywhere}
+.end :focus-visible{outline-color:var(--g)}
+
+/* the drawing */
+.unit{cursor:pointer}.unit:focus,.unit:focus-visible{outline:none}
+.unit:focus-visible .plan{stroke:var(--t);stroke-width:3}
+.plan{fill:none;stroke:none}
+.panel{fill:color-mix(in oklab,var(--g) 68%,var(--dn))}
+[data-skin="green"] .panel{fill:#0a211f}
+.gauge{fill:var(--anatomy-top)}.void{fill:color-mix(in oklab,var(--g) 45%,var(--dn))}
+.water{fill:var(--water)}
+.limit>*{fill:var(--lim)!important;stroke:var(--lim)}
+.dial .iso-top{fill:color-mix(in oklab,var(--g) 40%,var(--up))}
+[data-skin="green"] .dial .iso-top{fill:#6fae9f}
+.set,.wiper{stroke-width:1.6}
+.arm{fill:none;stroke:var(--t);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.north .iso-top,.north .iso-shade{fill:var(--t)}
+.you .arm{stroke:var(--you);stroke-width:4.4}
+.you .north .iso-top,.you .north .iso-shade{fill:var(--you)}
+.link{fill:none;stroke:var(--t);stroke-linecap:round;stroke-linejoin:round}
+.links{opacity:0;transition:opacity .35s;pointer-events:none}
+[data-step="links"] .links{opacity:1}
+[data-step="links"] .asm .iso-line{stroke:var(--anatomy-lo)}[data-step="links"] .arm{opacity:.6}
+/* the chosen assembly is lit in every unit; the rest step back */
+.asm.on .iso-solid>.iso-fill{fill:var(--sel)}.asm.on .iso-top{fill:var(--sel)}.asm.on .iso-shade{fill:var(--sel2)}
+.focus .asm:not(.on) .iso-line{stroke:var(--anatomy-lo)}
+.focus .asm:not(.on) .arm{opacity:.45}
+.asm.on .iso-line[data-tone="mid"],.asm.on .iso-line[data-tone="lo"]{stroke:var(--t)}
+.asm.on .limit>*{fill:var(--lim)!important}.asm.on .north .iso-top,.asm.on .north .iso-shade{fill:var(--t)}
+.you .asm.on .north .iso-top,.you .asm.on .north .iso-shade{fill:var(--you)}
+[data-skin="green"] .asm.on .iso-dots circle{fill:#fbe6a0;opacity:1}
+
+@media(max-width:900px){
+ .work{grid-template-columns:minmax(0,1fr);padding:0 5vw 40px}
+ .intro{display:contents}h1{order:0;padding-top:22px}.lede{order:1;margin:12px 0 0}.rig{order:2;position:static;height:auto;margin:0 -5vw}.steps{order:3}
+ .stage{flex:none;height:min(118vw,640px)}.stage svg{width:118%;height:118%;margin:-9% -9% 0}
+ .bar{padding:0 5vw 18px}.bar button{padding:9px 12px;font-size:15px}.say{min-height:2.7em}
+ .end{grid-template-columns:minmax(0,1fr);padding:44px 5vw}
+ .skins span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.links{transition:none}}
+</style></head>
+<body class="iso" data-skin="orange">
+<header class="top"><span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 4h8v32H2zM30 4h8v32h-8z"/><path d="M12 4h16l-5 26h-4z"/></svg>Morphise</span>
+<div class="skins" role="group" aria-label="Colour direction"><span>Colour</span>
+<button data-skin="orange" aria-pressed="true" aria-label="Orange, from the headline direction"><i style="background:#f37420"></i></button><button data-skin="blue" aria-pressed="false" aria-label="Pale blue, from the trace direction"><i style="background:#bce4e5"></i></button><button data-skin="green" aria-pressed="false" aria-label="Deep green, from the board direction"><i style="background:#112f2c"></i></button></div></header>
+
+<main class="work">
+ <div class="rig">
+  <div class="stage"><svg class="iso-svg" viewBox="0 0 800 800" role="group" aria-label="Ashby's homeostat: four linked units on one base. Each carries a magnet and needle over a trough of water, a coil, a case with a control panel, and a stepping switch inside."></svg></div>
+  <div class="bar"><button class="main" id="push">Push this needle</button><button id="join">Close the machine</button><button id="left" aria-label="Turn the machine left">Turn left</button><button id="right" aria-label="Turn the machine right">Turn right</button><p class="say" role="status"></p></div>
+ </div>
+ <div class="intro">
+  <h1>Take the homeostat apart.</h1>
+  <p class="lede">Ross Ashby's machine had four units, each acting on all the others. Choose a layer to see what it does. Select a unit to open that one, and drag to turn it.</p>
+  <ol class="steps"></ol>
+ </div>
+</main>
+
+<section class="end"><h2>What you cannot find inside</h2>
+<div><p>No part of the machine knows whether the place it settles is a good one. Ashby said so: if the limits are set wrongly, such a system “may seek an inappropriate goal” (1960, s. 8/13, p. 118). Someone outside it chose the limits. In a team that includes agents, that person needs a name.</p>
+<p>This is a teaching drawing. The layout is simplified from Ashby's photographs and wiring diagram, the magnet is lifted above its coil so you can see it, and the overhead lines stand in for wiring. The movement comes from linear equations, not a model of real AI agents, so it cannot predict how yours will behave. Each “In your team” question is our interpretation.</p>
+<h3>References</h3>
+<ul><li>Ashby, W. R. (1956) <i>An Introduction to Cybernetics</i>. London: Chapman and Hall. <a href="https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf">Read it at the Ashby archive</a></li>
+<li>Ashby, W. R. (1960) <i>Design for a Brain: The Origin of Adaptive Behaviour</i>. 2nd edn. New York: John Wiley; London: Chapman and Hall. First published 1952. <a href="https://ashby.info/Ashby%20-%20Design%20for%20a%20Brain%20-%20The%20Origin%20of%20Adaptive%20Behavior.pdf">Read it at the Ashby archive</a></li>
+<li>Bertalanffy, L. von (1968) <i>General System Theory: Foundations, Development, Applications</i>. New York: George Braziller.</li>
+<li>Cannon, W. B. (1932) <i>The Wisdom of the Body</i>. New York: W. W. Norton.</li>
+<li>Wiener, N. (1948) <i>Cybernetics: Or Control and Communication in the Animal and the Machine</i>. Cambridge, MA: MIT Press.</li></ul></div></section>
+
+<script>
+/* A teaching model after Ashby's homeostat. Four linked units, each pulled by the others.
+   A unit that keeps passing its limit redraws its own settings at random, until every unit stays inside. */
+function Homeostat(rand, positions = 0) {
+  const N = 4, LIMIT = 0.8, STOP = 1, WAIT = 0.9, DT = 1 / 60;
+  const draw = () => rand() * 2 - 1;
+  const row = i => Array.from({ length: N }, (_, j) => (i === j ? -1 : draw()));
+  /* With positions = 25, each unit steps through its own fixed list of random settings, as Ashby's uniselectors did. */
+  const bank = [0, 1, 2, 3].map(i => Array.from({ length: positions }, () => row(i)));
+  const next = i => positions ? bank[i][m.at[i] = (m.at[i] + 1) % positions] : row(i);
+  const m = {
+    at: [0, 0, 0, 0],
+    x: [0, 0, 0, 0], v: [0, 0, 0, 0], a: [0, 1, 2, 3].map(i => positions ? bank[i][0] : row(i)), wait: [0, 0, 0, 0],
+    changes: 0, calm: 0, settled: false, LIMIT, DT,
+    push(i, by = 0.9) { m.x[i] = by * (m.x[i] > 0 ? -1 : 1); m.v[i] = 0; m.changes = 0; m.calm = 0; m.settled = false; },
+    swap(i) { m.a[i] = row(i); m.push(i, 0.7); },
+    step() {
+      const f = m.x.map((x, i) => m.a[i].reduce((s, k, j) => s + k * m.x[j], 0) * 9 - m.v[i] * 4);
+      for (let i = 0; i < N; i++) {
+        m.v[i] += f[i] * DT; m.x[i] += m.v[i] * DT;
+        if (Math.abs(m.x[i]) > STOP) { m.x[i] = Math.sign(m.x[i]) * STOP; m.v[i] = 0; }
+        m.wait[i] = Math.abs(m.x[i]) > LIMIT ? m.wait[i] + DT : Math.max(0, m.wait[i] - DT * 0.15);
+        if (m.wait[i] > WAIT) { m.a[i] = next(i); m.wait[i] = 0; m.changes++; }
+      }
+      m.calm = Math.max(...m.x.map(Math.abs)) < 0.04 ? m.calm + DT : 0;
+      m.settled = m.calm > 0.8;
+      return m;
+    }
+  };
+  return m;
+}
+if (typeof module !== "undefined") module.exports = Homeostat;
+
+</script>
+<script type="module">
+/* Anatomy isometric kit, MIT, (c) its authors: github.com/wheresryan22/anatomy */
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = "";
+const ISO_CSS = "";
+
+const k = { solidSvg, lineSvg, dotsSvg, slabOf, cylinder, extrude, haloOf, corners, depthOf, sideSeam, planOutline, insetPlan, ring, pointsAt, lineOnTop, knurl, sideArc, iso, boxCorners };
+const M = (() => {
+/* The homeostat as solids. Pure geometry: every path comes from the projection P, so the page can rebuild it as it turns.
+   Units sit in separate columns, so far-to-near is always a true order. Within a unit each assembly is either
+   above the one before it or nearer the viewer, assembled and apart, for any azimuth between 0 and 90 degrees. */
+
+
+const UNITS = [[-56, 54], [-56, -54], [56, 54], [56, -54]];
+const PARTS = ["switch", "case", "coil", "trough", "needle", "handle"];
+const LIFT = { switch: 0, case: 60, coil: 108, trough: 168, needle: 214, handle: 60 };
+const SWING = 56 * Math.PI / 180;
+const BASE = { x: -108, y: -104, w: 216, d: 208, r: 7 };
+const PIVOT = -19, RIM = 63, WATER = 61.6, R0 = 29.5, R1 = 38.5, FRONT = 31;
+
+const S = (p, o) => k.solidSvg(p, o), L = (d, o) => k.lineSvg(d, o), D = (p, o) => k.dotsSvg(p, o);
+const box = (x, y, w, d, r = 1) => ({ x, y, w, d, r });
+
+/* a point on the front face, and a short round knob standing off it */
+const face = (c, x, y, z, r, t) => [c[0] + x + r * Math.sin(t), c[1] + y, z + r * Math.cos(t)];
+const path = (pts, P, close) => "M" + pts.map(q => k.iso(q, P).map(v => v.toFixed(1)).join(" ")).join("L") + (close ? "Z" : "");
+function hull(pts) {
+  const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = list => { const h = []; for (const p of list) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
+  return [...half(s), ...half(s.reverse())];
+}
+const turn = n => Array.from({ length: n }, (_, i) => i / n * 2 * Math.PI);
+function knob(c, x, z, r, h, P, tone, cls = "") {
+  const ring = y => turn(22).map(t => face(c, x, y, z, r, t));
+  const shell = "M" + hull([...ring(FRONT), ...ring(FRONT + h)].map(q => k.iso(q, P))).map(v => v.map(n => n.toFixed(1)).join(" ")).join("L") + "Z";
+  return `<g class="iso-solid ${cls}"><path class="iso-fill" d="${shell}"/><path class="iso-shade" data-shade="1" d="${shell}"/><path class="iso-top" d="${path(ring(FRONT + h), P, 1)}"/><path class="iso-line iso-edge" data-tone="${tone}" d="${shell}${path(ring(FRONT + h), P, 1)}"/></g>`;
+}
+const arc = (c, r, a, b, n = 28) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [c[0] + r * Math.sin(t), c[1] + PIVOT + r * Math.cos(t)]; });
+const sector = (c, r0, r1, a) => [...arc(c, r1, -a, a), ...arc(c, r0, a, -a)];
+
+function base(P) {
+  const o = [`<path class="iso-halo" d="${k.haloOf(BASE, -15, 10, P)}"/>`];
+  const near = [...k.corners(BASE, 18)].sort((a, b) => k.depthOf([...a, 0], P) - k.depthOf([...b, 0], P));
+  for (const [x, y] of near) o.push(S(k.cylinder(x, y, 7, -15, 1.6, P, 24), { tone: "lo" }), S(k.cylinder(x, y, 5.4, -13.4, 3.4, P, 24), { tone: "mid" }));
+  const slab = k.slabOf(BASE, -10, 10, P, 6, 1.4);
+  o.push(S(slab, { tone: "mid", inner: L(k.sideSeam(BASE, -6, P, 6), { tone: "faint" }) }));
+  o.push(L(k.planOutline(k.insetPlan(BASE, 4), 0, P), { tone: "lo" }));
+  for (const [cx, cy] of UNITS) o.push(L(k.planOutline(box(cx - 41, cy - 38, 82, 75, 3), 0, P), { tone: "faint" }));
+  /* raceway covers between the units */
+  for (const b of [box(-5, -92, 10, 184), box(-94, -4, 86, 8), box(8, -4, 86, 8)]) o.push(S(k.slabOf(b, 0, 1.6, P, 3, .3), { tone: "mid" }));
+  const s = k.corners(BASE, 9);
+  o.push(L(s.map(([x, y]) => k.ring(x, y, 2, 0, P, 14)).join("")), D(k.pointsAt([...s.map(q => [...q, 0]), ...[-84, -30, 30, 84].flatMap(v => [[0, v, 1.6], [v, 0, 1.6]])], P)));
+  return o.join("");
+}
+
+const contact = (c, i) => { const t = i / 25 * 2 * Math.PI; return [c[0] - 8 + 15.5 * Math.sin(t), c[1] - 2 + 15.5 * Math.cos(t)]; };
+const wiper = (c, i, P) => k.lineOnTop([c[0] - 8, c[1] - 2], contact(c, i), 25.4, P);
+
+const make = {
+  switch(c, P) {
+    const [x, y] = c, o = [], drum = [x - 8, y - 2];
+    o.push(S(k.slabOf(box(x - 33, y - 29, 66, 57, 2), 0, 3, P, 3, .5), { tone: "mid" }), L(k.planOutline(box(x - 30, y - 26, 60, 51, 1.5), 3, P), { tone: "faint" }));
+    /* the valve that drives the output */
+    o.push(S(k.cylinder(x + 23, y - 17, 6, 3, 3, P, 20), { tone: "mid" }), S(k.cylinder(x + 23, y - 17, 4.8, 6, 17, P, 20), { tone: "hi", crease: "none" }), L([10, 14, 18].map(z => k.sideArc(x + 23, y - 17, 4.8, z, P, 14)).join(""), { tone: "faint" }), S(k.cylinder(x + 23, y - 17, 3.4, 23, 2.4, P, 18), { tone: "hi" }), S(k.cylinder(x + 23, y - 17, 1.4, 25.4, 2.4, P, 12), { tone: "hi" }));
+    /* three banks of contacts, one for each other unit */
+    o.push(S(k.cylinder(...drum, 5, 3, 3, P, 20), { tone: "mid" }));
+    for (const z of [6, 12, 18]) o.push(S(k.cylinder(...drum, 19, z, 4.4, P, 50, .4), { tone: "hi", crease: "lo" }), L(k.knurl(...drum, 19, z, z + 4.4, 50, P, 0), { tone: "faint" }), z < 18 ? S(k.cylinder(...drum, 11, z + 4.4, 1.6, P, 28), { tone: "mid" }) : "");
+    o.push(L(k.ring(...drum, 12, 22.4, P, 40)), D(Array.from({ length: 25 }, (_, i) => k.iso([...contact(c, i), 22.4], P)), { size: .95, tone: "hi" }));
+    o.push(S(k.cylinder(...drum, 3.4, 22.4, 3, P, 20), { tone: "hi" }));
+    /* the coil that steps the switch, and the relay that decides when */
+    o.push(S(k.slabOf(box(x + 16, y - 7, 13, 9), 3, 12, P, 3, .4), { tone: "mid" }), D(k.pointsAt([[x + 19, y - 2.5, 15], [x + 26, y - 2.5, 15]], P)));
+    o.push(S(k.cylinder(x + 22, y + 13, 6.4, 3, 2, P, 22), { tone: "mid" }), S(k.cylinder(x + 22, y + 13, 5, 5, 9, P, 22), { tone: "hi" }), L([6.5, 8, 9.5, 11, 12.5].map(z => k.sideArc(x + 22, y + 13, 5, z, P, 14)).join(""), { tone: "lo" }), S(k.cylinder(x + 22, y + 13, 6.4, 14, 2, P, 22), { tone: "mid" }));
+    o.push(`<path class="iso-line wiper" data-tone="hi" data-free="start"/>`, D(k.pointsAt([[x - 30, y - 26, 3], [x + 30, y - 26, 3], [x - 30, y + 25, 3], [x + 30, y + 25, 3]], P)));
+    return o.join("");
+  },
+  case(c, P) {
+    const [x, y] = c, plan = box(x - 37, y - 33, 74, 63, 1.6), o = [];
+    o.push(S(k.slabOf(plan, 1, 50, P, 3, .8), { tone: "hi", crease: "lo", inner: L(k.sideSeam(plan, 4, P, 3), { tone: "faint" }) }));
+    const F = (x0, z0, x1, z1, y1 = 30) => path([[x + x0, y + y1, z0], [x + x1, y + y1, z0], [x + x1, y + y1, z1], [x + x0, y + y1, z1]], P, 1);
+    /* the control panel: how strongly, which way, and by hand or by switch */
+    o.push(`<path class="panel" d="${F(-34, 7, 34, 48)}"/>`, L(F(-34, 7, 34, 48), { tone: "mid" }));
+    o.push(D([[-32, 9], [32, 9], [-32, 46], [32, 46]].map(([a, z]) => k.iso([x + a, y + 30, z], P)), { size: .5, tone: "hi" }));
+    o.push(`<path class="gauge" d="${F(14.4, 13, 16.6, 45)}"/>`, L(F(14.4, 13, 16.6, 45), { tone: "mid" }));
+    for (const [j, a] of COLS.entries()) {
+      o.push(D(turn(12).slice(2, 11).map(t => k.iso(face(c, a, 30, 39, 6.2, t + Math.PI), P)), { size: .5, tone: "hi" }));
+      o.push(knob(c, a, 39, 4, 2.6, P, "hi"), knob(c, a, 27.5, 4.6, 1.2, P, "hi", "dial"), knob(c, a, 17, 3, 2.6, P, "mid"), L(path([face(c, a, 33.6, 17, 3, 0), face(c, a, 33.6, 17, 3, Math.PI)], P), { tone: "mid" }));
+    }
+    o.push(`<path class="iso-line set" data-tone="hi" data-free=""/>`);
+    for (const a of [-6, 1]) o.push(knob(c, a, 10.2, 1.5, 2, P, "mid"));
+    /* side latch and vents */
+    const Q = (y0, z0, y1, z1) => path([[x + 37, y + y0, z0], [x + 37, y + y1, z0], [x + 37, y + y1, z1], [x + 37, y + y0, z1]], P, 1);
+    o.push(L([14, 18, 22, 26].map(z => Q(-24, z, -4, z + 1.4)).join(""), { tone: "mid" }), L(Q(8, 34, 20, 38), { tone: "mid" }), D([[11, 36], [17, 36]].map(([b, z]) => k.iso([x + 37, y + b, z], P)), { size: .5 }));
+    o.push(D(k.pointsAt(k.corners(plan, 4).map(q => [...q, 51]), P)));
+    return o.join("");
+  },
+  /* rides with the case; always nearer than the trough, so it is drawn last */
+  handle(c, P) {
+    const [x, y] = c, o = [];
+    for (const a of [-13, 10]) o.push(S(k.slabOf(box(x + a, y + 24.4, 3, 2.4, .6), 51, 4, P, 2), { tone: "mid", crease: "none" }));
+    o.push(S(k.slabOf(box(x - 13, y + 24, 26, 3.2, 1.2), 55, 2, P, 3), { tone: "hi" }));
+    return o.join("");
+  },
+  coil(c, P) {
+    const [x, y] = c, o = [], z = 51;
+    o.push(S(k.slabOf(box(x - 24, y - 30, 48, 22, 2), z, 2, P, 3, .4), { tone: "mid" }), D(k.pointsAt([[x - 23, y - 10, z + 2], [x + 23, y - 10, z + 2]], P)));
+    /* four windings, A to D, side by side around one magnet */
+    for (let i = 0; i < 4; i++) {
+      const p = box(x - 20, y - 29 + i * 5, 40, 4.6, 2);
+      o.push(S(k.slabOf(p, z + 2, 15, P, 5, .5), { tone: "hi", crease: "lo", inner: L([3.6, 5.2, 6.8, 8.4, 10, 11.6, 13.2, 14.8].map(h => k.sideSeam(p, z + h, P, 5)).join(""), { tone: "faint" }) }));
+    }
+    const yf = y - 9.4, hole = [[x - 13, 56.5], [x + 13, 56.5], [x + 13, 62.5], [x - 13, 62.5]].map(([a, h]) => [a, yf, h]);
+    o.push(`<path class="void" d="${path(hole, P, 1)}"/>`, L(path(hole, P, 1), { tone: "hi" }));
+    o.push(S(k.cylinder(x, y + PIVOT, 4, 68, 1.4, P, 22), { tone: "mid" }), S(k.cylinder(x, y + PIVOT, 1.4, 69.4, 1.6, P, 12), { tone: "hi" }));
+    return o.join("");
+  },
+  trough(c, P) {
+    const [x, y] = c, o = [], A = SWING + .1;
+    o.push(S(k.slabOf(box(x - 35, y - 6, 70, 27.5, 2), 51, 1.6, P, 3, .4), { tone: "mid" }), D(k.pointsAt([[x - 31, y + 18.4, 52.6], [x + 31, y + 18.4, 52.6]], P)));
+    o.push(S(k.extrude(sector(c, R0, R1, A), 52.6, RIM - 52.6, P, { convex: false }), { tone: "hi", crease: "lo", className: "glass" }));
+    const w = z => sector(c, R0 + 1.3, R1 - 1.3, A - .05).map(q => [...q, z]);
+    o.push(`<path class="void" d="${path(w(RIM), P, 1)}"/><path class="water" d="${path(w(WATER), P, 1)}"/>`, L(path(w(RIM), P, 1), { tone: "mid" }));
+    /* the limits, 45 degrees either side of centre */
+    for (const s of [-1, 1]) {
+      const [a, b] = [R0 - .4, R1 + .4].map(r => arc(c, r, s * Math.PI / 4, s * Math.PI / 4, 1)[0]);
+      const n = [Math.cos(Math.PI / 4) * .9, -s * Math.sin(Math.PI / 4) * .9];
+      o.push(S(k.extrude([[a[0] - n[0], a[1] - n[1]], [a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]]], RIM, 1.8, P), { tone: "hi", crease: "none", className: "limit" }));
+    }
+    o.push(`<path class="iso-line rip" data-tone="hi"/>`);
+    return o.join("");
+  }
+};
+const COLS = [-27, -14, -1, 26];
+function part(name, c, P) { return make[name] ? make[name](c, P) : ""; }
+
+/* knob pointers: the upper row shows strength, the middle row direction. The last column is the unit's own feedback. */
+function setting(c, row, i, P) {
+  const cols = [...row.filter((_, j) => j !== i), row[i]];
+  return cols.map((a, n) => {
+    const s = (-140 + 280 * Math.abs(a)) * Math.PI / 180, d = a < 0 ? -Math.PI / 2 : Math.PI / 2;
+    return path([[c[0] + COLS[n], c[1] + 33.6, 39], face(c, COLS[n], 33.6, 39, 4, s)], P) + path([[c[0] + COLS[n], c[1] + 32.2, 27.5], face(c, COLS[n], 32.2, 27.5, 4.6, d)], P);
+  }).join("");
+}
+function needle(c, x, speed, P) {
+  const t = x * SWING, o = [c[0], c[1] + PIVOT], u = [Math.sin(t), Math.cos(t)], n = [u[1], -u[0]];
+  const at = (r, s) => [o[0] + u[0] * r + n[0] * s, o[1] + u[1] * r + n[1] * s];
+  const bar = (s0, s1) => k.extrude([at(-3.2, s0), at(3.2, s0), at(3.2, s1), at(-3.2, s1)], 71, 4, P);
+  const ends = [[-15, 0], [0, 15]].sort((a, b) => k.depthOf([...at(0, a[0] + 7.5), 71], P) - k.depthOf([...at(0, b[0] + 7.5), 71], P));
+  const tip = at(34, 0);
+  return {
+    art: ends.map(e => S(bar(...e), { tone: "hi", className: e[0] ? "north" : "" })).join("") + S(k.cylinder(...o, 2.6, 75, 3, P, 18), { tone: "hi" })
+      + `<path class="arm" d="${path([[...o, 78], [...at(27, 0), 78], [...at(33, 0), 72], [...tip, WATER]], P)}"/>` + D([k.iso([...o, 78], P)], { size: 1, tone: "hi" }),
+    rip: speed > .02 ? k.ring(tip[0], tip[1], Math.min(3.1, .8 + speed * 2.4), WATER, P, 20) : ""
+  };
+}
+/* one overhead line for each influence, j acting on i */
+function links(P) {
+  const o = [];
+  UNITS.forEach((b, i) => UNITS.forEach((a, j) => {
+    if (i === j) return;
+    const d = [b[0] - a[0], b[1] - a[1]], len = Math.hypot(...d), n = [-d[1] / len, d[0] / len], p = [];
+    for (let s = 0; s <= 24; s++) { const t = s / 24, w = Math.sin(Math.PI * t); p.push([a[0] + d[0] * t + n[0] * w * 11, a[1] + PIVOT + d[1] * t + n[1] * w * 11, 79 + w * len * .34]); }
+    o.push(`<path class="link" data-i="${i}" data-j="${j}" d="${path(p, P)}"/>`);
+  }));
+  return o.join("");
+}
+const order = P => UNITS.map((c, i) => i).sort((a, b) => k.depthOf([...UNITS[a], 0], P) - k.depthOf([...UNITS[b], 0], P));
+const extent = [...k.boxCorners(BASE, -15, 0), ...UNITS.flatMap(([x, y]) => [[x - 20, y - 28, 290], [x + 20, y + 20, 290]])];
+return { UNITS, PARTS, LIFT, SWING, BASE, base, contact, wiper, COLS, part, setting, needle, links, order, extent };
+})();
+const STEPS = [
+ { id: "needle", h: "State", s: "The magnet and needle", p: "Each unit has a pivoted magnet. How far it swings from the centre is the one thing that unit reports. The four angles together are the whole state of the machine: know them, and the settings, and you can broadly predict what happens next.", q: "In your team: which few readings would tell you how the whole group is doing?", c: "Ashby (1960), s. 8/2, p. 100" },
+ { id: "trough", h: "Limits", s: "The trough and its two marks", p: "A wire on the magnet dips into a trough of water and picks up a voltage that depends on its position. Stray more than about 45 degrees for more than a few seconds and the unit treats its settings as failing. Ashby called what must stay within bounds an essential variable, extending Cannon's work on how bodies hold themselves steady.", q: "In your team: what must never go past its limit, and who set that limit?", c: "Ashby (1960), ss. 8/2 to 8/3, pp. 103 to 104; Cannon (1932)" },
+ { id: "coil", h: "Feedback", s: "Four windings around one magnet", p: "Three windings carry the output of the other three units. The fourth carries the unit's own output back to itself. The magnet moves with the sum. Every unit is therefore pushed by movements it helped to cause, the circular causation at the heart of what Wiener named cybernetics.", q: "In your team: whose output comes back round to them, and how long does it take?", c: "Ashby (1960), s. 8/2, p. 102; Wiener (1948)" },
+ { id: "case", h: "Settings", s: "The control panel", p: "The top row of knobs sets how strongly each input acts. The middle row sets its direction, helping or opposing. The parts stay the same, yet one arrangement of knobs returns to the centre and another runs away.", q: "In your team: when something goes wrong, do you replace a member or change how they affect one another?", c: "Ashby (1960), s. 8/2, pp. 101 to 103" },
+ { id: "switch", h: "Adaptation", s: "The stepping switch", p: "When a unit stays past its limit, this switch moves to its next set of values. Ashby filled its 25 positions from a published table of random numbers, so four switches offered 390,625 combinations. The machine keeps changing until it finds one that holds. He called this ultrastability: a second, slower loop that rewrites the first.", q: "In your team: who may change the rules when the rules stop working, and is it recorded?", c: "Ashby (1960), ss. 8/2 to 8/3, pp. 103 to 104" },
+ { id: "links", h: "Relationships", s: "Twelve influences between four units", p: "Close the machine and look at what joins it. Four units make twelve one-way influences. Thickness shows strength; dashes show an influence that pushes the opposite way. Stability belongs to this pattern, so testing each unit alone cannot reveal it. General system theory made such wholes its subject.", q: "In your team: have you tested the members, or the team?", c: "Ashby (1956), s. 5/14; Bertalanffy (1968)" }
+];
+const NAMES = ["Research agent", "The person", "Drafting agent", "Release agent"];
+const $ = s => document.querySelector(s), still = matchMedia("(prefers-reduced-motion: reduce)");
+const svg = $(".stage svg"), stage = $(".stage"), say = $(".say");
+const EL = 31, fit = fitProjection(M.extent, 800, 800, { pad: 14, azimuth: 60, elevation: EL });
+const P = { ...fit, origin: [400, 0] };
+P.origin[1] = 786 - Math.max(...boxCorners(M.BASE, -15, 0).map(q => iso(q, { ...P, azimuth: 45, origin: [0, 0] })[1]));
+const m = Homeostat(Math.random, 25);
+let az = 60, azT = 60, open = 3, step = 0, nodes = [], frame = 0, last = 0, acc = 0, seen = true, moved = false, told = "";
+const lift = [0, 1, 2, 3].map(() => ({ x: 0, v: 0 }));
+const BIG = innerWidth < 901 ? 1.12 : 1.32;
+let zoom = BIG;
+
+$(".steps").innerHTML = STEPS.map((s, i) => `<li><button aria-expanded="false" aria-controls="t${i}"><span>${s.h}</span><small>${s.s}</small></button><div class="txt" id="t${i}"><p>${s.p}</p><p class="ask">${s.q}</p><p class="src">${s.c}</p></div></li>`).join("");
+const items = [...document.querySelectorAll(".steps li")];
+
+function build() {
+  P.azimuth = az;
+  const foc = document.activeElement?.closest?.(".unit")?.dataset.u;
+  svg.innerHTML = `<g class="all">${M.base(P)}${M.order(P).map(i => { const c = M.UNITS[i];
+    return `<g class="unit${i === 1 ? " you" : ""}" tabindex="0" role="button" data-u="${i}" aria-label="Open the unit for: ${NAMES[i]}"><path class="plan" d="${planOutline({ x: c[0] - 41, y: c[1] - 38, w: 82, d: 78, r: 3 }, 0, P)}"/>${M.PARTS.map(p => `<g class="asm" data-p="${p}">${M.part(p, c, P)}</g>`).join("")}</g>`; }).join("")}<g class="links">${M.links(P)}</g></g>`;
+  nodes = M.UNITS.map((_, i) => { const u = svg.querySelector(`[data-u="${i}"]`), g = {}; u.querySelectorAll(".asm").forEach(e => g[e.dataset.p] = e);
+    return { u, g, rip: g.trough.querySelector(".rip"), set: g.case.querySelector(".set"), wipe: g.switch.querySelector(".wiper"), row: null, at: -1 }; });
+  mark(); links = null;
+  if (foc) nodes[foc].u.focus({ preventScroll: true });
+}
+let links = null;
+function mark() {
+  const id = STEPS[step].id;
+  svg.dataset.step = id; svg.classList.toggle("focus", id !== "links");
+  nodes.forEach(n => Object.entries(n.g).forEach(([p, e]) => e.classList.toggle("on", p === id || (id === "case" && p === "handle"))));
+}
+function paint() {
+  const all = svg.firstChild;
+  all.setAttribute("transform", `translate(${(400 * (1 - zoom)).toFixed(1)} ${(780 * (1 - zoom)).toFixed(1)}) scale(${zoom.toFixed(4)})`);
+  nodes.forEach((n, i) => {
+    const c = M.UNITS[i];
+    for (const p of M.PARTS) { const h = M.LIFT[p] * lift[i].x; h > .01 ? n.g[p].setAttribute("transform", translateAlong(P, [0, 0, h])) : n.g[p].removeAttribute("transform"); }
+    const r = M.needle(c, m.x[i], Math.abs(m.v[i]), P);
+    n.g.needle.innerHTML = r.art; n.rip.setAttribute("d", r.rip);
+    if (n.row !== m.a[i]) { n.row = m.a[i]; n.set.setAttribute("d", M.setting(c, n.row, i, P)); links = null; }
+    if (n.at !== m.at[i]) { n.at = m.at[i]; n.wipe.setAttribute("d", M.wiper(c, n.at, P)); }
+  });
+  if (!links) links = [...svg.querySelectorAll(".link")].map(e => { const a = m.a[e.dataset.i][e.dataset.j]; e.style.strokeWidth = (1 + 6 * Math.abs(a)).toFixed(1); e.style.strokeDasharray = a < 0 ? "2 11" : "none"; return e; });
+  const n = m.changes, times = n === 1 ? "once" : n + " times";
+  const s = !moved ? (target(open) ? `Open: ${NAMES[open].toLowerCase()}. ` : "") + "All four units are at rest."
+    : m.settled ? (n ? `Settled, after switching settings ${times}.` : "Settled, with no change of settings.")
+    : n ? `A unit passed its limit. Settings switched ${times}.` : "Moving. Every unit is answering the others.";
+  if (s !== told) say.textContent = told = s;
+}
+const target = i => (i === open && STEPS[step].id !== "links" && !shut ? 1 : 0);
+let shut = false;
+function tick(now) {
+  const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60; last = now;
+  let busy = false;
+  lift.forEach((s, i) => { const t = target(i); for (let j = 0; j < 4; j++) { s.v += ((t - s.x) * 46 - s.v * 13.4) * dt / 4; s.x += s.v * dt / 4; } if (Math.abs(t - s.x) < 5e-4 && Math.abs(s.v) < 5e-4) { s.x = t; s.v = 0; } else busy = true; });
+  const zt = [0, 1, 2, 3].some(target) ? 1 : BIG;
+  zoom += (zt - zoom) * (1 - Math.exp(-dt / .22)); if (Math.abs(zt - zoom) < 5e-4) zoom = zt; else busy = true;
+  if (az !== azT) { az += (azT - az) * (1 - Math.exp(-dt / .09)); if (Math.abs(azT - az) < .05) az = azT; build(); busy = true; }
+  if (moved && !m.settled) { acc += dt; while (acc >= m.DT) { acc -= m.DT; m.step(); } busy = true; }
+  paint();
+  frame = seen && busy ? requestAnimationFrame(tick) : 0;
+}
+function run() {
+  if (still.matches) {
+    lift.forEach((s, i) => { s.x = target(i); s.v = 0; }); zoom = [0, 1, 2, 3].some(target) ? 1 : BIG;
+    if (az !== azT) { az = azT; build(); }
+    if (moved) for (let i = 0; i < 7200 && !m.settled; i++) m.step();
+    return paint();
+  }
+  if (!frame && seen) { last = 0; frame = requestAnimationFrame(tick); }
+}
+function choose(i, quiet) {
+  step = i; if (!quiet) shut = false;
+  items.forEach((e, j) => { e.classList.toggle("on", j === i); e.firstChild.setAttribute("aria-expanded", j === i); });
+  mark(); label(); run();
+}
+const label = () => { const closed = shut || STEPS[step].id === "links"; $("#join").textContent = closed ? "Open the machine" : "Close the machine"; };
+items.forEach((e, i) => e.firstChild.onclick = () => choose(i));
+$("#join").onclick = () => { if (STEPS[step].id === "links") return choose(0); shut = !shut; label(); run(); };
+$("#push").onclick = () => { moved = true; m.push(open); run(); };
+const swing = d => { azT = Math.min(80, Math.max(12, azT + d)); run(); };
+$("#left").onclick = () => swing(-17); $("#right").onclick = () => swing(17);
+function pick(u) { open = +u.dataset.u; shut = false; if (STEPS[step].id === "links") choose(0); told = ""; label(); if (!moved || m.settled) moved = false; run(); }
+
+let grab = null;
+stage.addEventListener("pointerdown", e => { if (e.button) return; grab = { x: e.clientX, az: azT, u: e.target.closest?.(".unit"), far: false }; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointermove", e => { if (!grab) return; const d = e.clientX - grab.x; if (Math.abs(d) > 5) { grab.far = true; stage.classList.add("held"); } if (grab.far) { azT = Math.min(80, Math.max(12, grab.az + d * .16)); run(); } });
+const drop = e => { if (grab && !grab.far && e.type === "pointerup" && grab.u) pick(svg.querySelector(`[data-u="${grab.u.dataset.u}"]`)); grab = null; stage.classList.remove("held"); };
+stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
+stage.addEventListener("keydown", e => { const u = e.target.closest(".unit"); if (u && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(u); } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); swing(e.key === "ArrowLeft" ? -8 : 8); } });
+/* opened from the site: take its colour, hide the comparison and offer the way back */
+if (["#orange", "#purple"].includes(location.hash)) { document.body.dataset.skin = location.hash.slice(1); $(".skins").innerHTML = `<a href="index.html${location.hash}">Back to the site</a>`; }
+document.querySelectorAll(".skins button").forEach(b => b.onclick = () => { document.body.dataset.skin = b.dataset.skin; document.querySelectorAll(".skins button").forEach(o => o.setAttribute("aria-pressed", o === b)); });
+new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; if (seen) run(); }, { rootMargin: "120px" }).observe(stage);
+build(); choose(0); paint();
+</script>
+</body></html>
